@@ -12,6 +12,24 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    public function wallet()
+    {
+        return $this->hasMany(Wallet::class);
+    }
+    public function cart()
+    {
+        return $this->hasMany(Cart::class);
+    }
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+    public function books(){
+            return $this->belongsToMany(Book::class, 'user_books')
+                ->withPivot('quantity', 'purchased_at')
+                ->withTimestamps();
+    }
+
     /**
      * The attributes that are mass assignable.
      *

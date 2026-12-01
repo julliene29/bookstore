@@ -9,3 +9,7 @@ class WalletTransaction extends Model
 {
     use HasFactory;
 }
+public function wallet()
+{
+    return $this->belongsTo(Wallet::class);
+}

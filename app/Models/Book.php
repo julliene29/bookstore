@@ -8,7 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Book extends Model
 {
     use HasFactory;
-}
+
+    protected $fillable = [
+        'title',
+        'author',
+        'description',
+        'price',
+        'quantity',
+    ];
+
 public function cartItems()
 {
     return $this->hasMany(CartItem::class);
@@ -22,4 +30,5 @@ public function users()
     return $this->belongsToMany(User::class, 'user_books')
                 ->withPivot('quantity', 'purchased_at')
                 ->withTimestamps();
+}
 }

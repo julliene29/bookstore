@@ -9,16 +9,20 @@ use App\Http\Controllers\Customer\WalletController;
 use App\Http\Controllers\Customer\OrderController;
 
 
-Route::get('/books', [CustomerBookController::class, 'index']);
-Route::get('/register', [AuthController::class, 'showRegister']);
-Route::post('/register', [AuthController::class, 'register']);
-Route::get('/login', [AuthController::class, 'showLogin']);
+Route::get('/books', [CustomerBookController::class, 'index'])
+->name('books.index');
+Route::get('/register', [AuthController::class, 'showRegister'])
+->name('register')  ;                                                 
+Route::post('/register', [AuthController::class, 'register'])->name('register');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout']);
 Route::resource('/admin/books', AdminBookController::class);
-Route::get('/cart', [CartController::class, 'index']);
-Route::post('/cart', [CartController::class, 'store']);
+Route::get('/cart', [CartController::class, 'index'])
+->name('cart.index');
+Route::post('/cart', [CartController::class, 'store'])
+->name('cart.store');
 Route::post('/checkout', [CheckoutController::class, 'checkout']);
 Route::get('/wallet', [WalletController::class, 'index']);
 Route::post('/wallet/deposit', [WalletController::class, 'deposit']);

@@ -8,8 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class UserBook extends Model
 {
     use HasFactory;
-}
-public functinon user()
+    protected $fillable = [
+    'user_id', 'book_id', 'quantity', 'purchased_at'
+];
+
+public function user()
 {
     return $this->belongsTo(User::class);
 }
@@ -17,4 +20,4 @@ public function book()
 {  
     return $this->belongsTo(Book::class);
 }           
-
+}

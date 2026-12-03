@@ -16,7 +16,11 @@
 
             <form action="{{ url('/login') }}" method="POST">
                 @csrf
-
+                        @if ($errors->any())
+                            <p style="color: red;">
+                                {{ $errors->first() }}
+                            </p>
+                        @endif
                 <label>Email Address</label>
                 <input type="email" name="email" placeholder="Enter your email">
                 <br><br>

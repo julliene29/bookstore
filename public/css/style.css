@@ -1,3 +1,4 @@
+
 /* GENERAL */
 * {
     margin: 0;
@@ -66,8 +67,8 @@ th, td {
 th {
     background: #f5f3fa;
 }
-/* LOGIN AND REGISTER */
 
+/* LOGIN AND REGISTER */
 .login-container,
 .register-container {
     background-color: #f4f1fb;
@@ -87,7 +88,6 @@ th {
 }
 
 /* HEADINGS */
-
 .login-form h2,
 .register-form h2 {
     color: #673ab7;
@@ -95,7 +95,6 @@ th {
 }
 
 /* PARAGRAPHS */
-
 .login-form p,
 .register-form p {
     color: gray;
@@ -103,7 +102,6 @@ th {
 }
 
 /* LABELS */
-
 .login-form label,
 .register-form label {
     display: block;
@@ -111,7 +109,6 @@ th {
 }
 
 /* INPUTS */
-
 .login-form input,
 .register-form input {
     width: 100%;
@@ -121,8 +118,7 @@ th {
     border-radius: 5px;
 }
 
-/* BUTTONS */
-
+/* LOGIN AND REGISTER BUTTONS */
 .login-form button,
 .register-form button {
     width: 100%;
@@ -134,13 +130,134 @@ th {
 }
 
 /* LINKS */
-
 .login-form a,
 .register-form a {
     color: #673ab7;
 }
 
+/* DASHBOARD SIDEBAR */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #292044;
+    padding: 25px 18px;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+.sidebar a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ddd8ed;
+    padding: 14px 15px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar a i {
+    margin-right: 0;
+}
+
+.sidebar a:hover {
+    background: #673ab7;
+    color: white;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 240px;
+    padding: 35px;
+}
+
+.main h2 {
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+/* DASHBOARD CARDS */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 25px 0 35px;
+}
+
+.dashboard-cards .card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    
+}
+
+.dashboard-cards .card i {
+    font-size: 25px;
+    color: #673ab7;
+    margin-bottom: 15px;
+}
+
+.dashboard-cards .card h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #673ab7;
+}
+
+.dashboard-cards .card p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* RECENT ORDERS */
+.main > h3 {
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+.main table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.main table th,
+.main table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.main table th {
+    color: #673ab7;
+    background: #f8f6fc;
+}
+
 /* RESPONSIVE */
+@media (max-width: 1000px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 768px) {
     table {
         display: block;
@@ -155,8 +272,30 @@ th {
     button, .btn {
         max-width: 100%;
     }
-     .login-form,
+
+    .login-form,
     .register-form {
         width: 100%;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar a {
+        display: flex;
+        justify-content: space-between;
+        margin: 3px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
     }
 }

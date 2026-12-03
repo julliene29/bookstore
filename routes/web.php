@@ -7,7 +7,7 @@ use App\Http\Controllers\Customer\CartController;
 use App\Http\Controllers\Customer\CheckoutController;
 use App\Http\Controllers\Customer\WalletController;
 use App\Http\Controllers\Customer\OrderController;
-
+use App\Http\Controllers\Admin\DashboardController;
 
 Route::get('/books', [CustomerBookController::class, 'index'])
 ->name('books.index');
@@ -27,6 +27,8 @@ Route::post('/checkout', [CheckoutController::class, 'checkout']);
 Route::get('/wallet', [WalletController::class, 'index']);
 Route::post('/wallet/deposit', [WalletController::class, 'deposit']);
 Route::get('/my-orders', [OrderController::class, 'index']);
+Route::get('/admin', [DashboardController::class, 'index'])
+->name('admin.dashboard');
 });
 
 

@@ -1,0 +1,162 @@
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f7f7fb;
+    color: #17172f;
+    width: 100%;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #673ab7;
+}
+
+/* BUTTONS */
+button, .btn {
+    background: #673ab7;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+    background: #512da8;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f5f3fa;
+}
+/* LOGIN AND REGISTER */
+
+.login-container,
+.register-container {
+    background-color: #f4f1fb;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-form,
+.register-form {
+    background-color: white;
+    width: 400px;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* HEADINGS */
+
+.login-form h2,
+.register-form h2 {
+    color: #673ab7;
+    margin-bottom: 10px;
+}
+
+/* PARAGRAPHS */
+
+.login-form p,
+.register-form p {
+    color: gray;
+    margin-bottom: 15px;
+}
+
+/* LABELS */
+
+.login-form label,
+.register-form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* INPUTS */
+
+.login-form input,
+.register-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* BUTTONS */
+
+.login-form button,
+.register-form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #673ab7;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+/* LINKS */
+
+.login-form a,
+.register-form a {
+    color: #673ab7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    input, select, textarea {
+        font-size: 13px;
+    }
+
+    button, .btn {
+        max-width: 100%;
+    }
+     .login-form,
+    .register-form {
+        width: 100%;
+    }
+}

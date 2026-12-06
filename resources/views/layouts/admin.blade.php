@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,6 @@
 <body>
 
     <div class="sidebar">
-
         <div class="logo">
             <i class="fa-solid fa-book-open"></i>
             <span>BookStore</span>
@@ -40,7 +40,6 @@
         <a href="{{ url('/admin/settings') }}">
             <i class="fa-solid fa-gear"></i> Settings
         </a>
-
     </div>
 
     <div class="main">

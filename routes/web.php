@@ -9,6 +9,13 @@ use App\Http\Controllers\Customer\WalletController;
 use App\Http\Controllers\Customer\OrderController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\SettingsController;
+
+
+
+
+
 
 Route::get('/books', [CustomerBookController::class, 'index'])
 ->name('books.index');
@@ -26,6 +33,10 @@ Route::get('/cart', [CartController::class, 'index'])
 ->name('cart.index');
 Route::post('/cart', [CartController::class, 'store'])
 ->name('cart.store');
+Route::get('/admin/users', [AdminUserController::class, 'index'])
+    ->name('admin.users.index');
+    Route::get('/admin/settings', [SettingsController::class, 'index'])
+    ->name('admin.settings.index');
 Route::post('/checkout', [CheckoutController::class, 'checkout']);
 Route::get('/wallet', [WalletController::class, 'index']);
 Route::post('/wallet/deposit', [WalletController::class, 'deposit']);

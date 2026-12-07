@@ -8,6 +8,7 @@ use App\Http\Controllers\Customer\CheckoutController;
 use App\Http\Controllers\Customer\WalletController;
 use App\Http\Controllers\Customer\OrderController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 
 Route::get('/books', [CustomerBookController::class, 'index'])
 ->name('books.index');
@@ -19,6 +20,8 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout']);
 Route::resource('/admin/books', AdminBookController::class)->names('books');
+Route::get('/admin/orders', [AdminOrderController::class, 'index'])
+    ->name('admin.orders.index');
 Route::get('/cart', [CartController::class, 'index'])
 ->name('cart.index');
 Route::post('/cart', [CartController::class, 'store'])

@@ -68,126 +68,155 @@ th {
     background: #f5f3fa;
 }
 
-/* LOGIN AND REGISTER */
-.login-container,
-.register-container {
-    background-color: #f4f1fb;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f7f7fb;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    color: #211b35;
 }
 
-.login-form,
-.register-form {
-    background-color: white;
-    width: 400px;
+.app {
+    width: 100%;
     padding: 25px;
-    border-radius: 10px;
 }
 
-/* HEADINGS */
-.login-form h2,
-.register-form h2 {
-    color: #673ab7;
-    margin-bottom: 10px;
-}
-
-/* PARAGRAPHS */
-.login-form p,
-.register-form p {
-    color: gray;
-    margin-bottom: 15px;
-}
-
-/* LABELS */
-.login-form label,
-.register-form label {
-    display: block;
-    margin-bottom: 5px;
-}
-
-/* INPUTS */
-.login-form input,
-.register-form input {
+.auth {
     width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    max-width: 430px;
+    margin: auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 35px rgba(35, 20, 70, 0.08);
 }
 
-/* LOGIN AND REGISTER BUTTONS */
-.login-form button,
-.register-form button {
-    width: 100%;
-    padding: 12px;
-    background-color: #673ab7;
-    color: white;
-    border: none;
-    border-radius: 5px;
-}
-
-/* LINKS */
-.login-form a,
-.register-form a {
-    color: #673ab7;
-}
-
-/* DASHBOARD SIDEBAR */
-.sidebar {
-    width: 240px;
-    height: 100vh;
-    background: #292044;
-    padding: 25px 18px;
-    position: fixed;
-    top: 0;
-    left: 0;
-}
-
-.logo {
-    color: white;
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #292044;
     font-size: 23px;
     font-weight: 700;
-    margin-bottom: 40px;
+    margin-bottom: 35px;
 }
 
-.logo i {
-    margin-right: 8px;
+.brand i {
+    color: #673ab7;
+    font-size: 30px;
 }
 
-.sidebar a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #ddd8ed;
-    padding: 14px 15px;
+.auth h1 {
+    text-align: center;
+    font-size: 27px;
     margin-bottom: 10px;
-    text-decoration: none;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.field {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 15px;
+    margin-bottom: 17px;
+    border: 1px solid #e5e1ed;
     border-radius: 8px;
+    background: #fff;
+}
+
+.field i {
+    color: #8b7ba9;
+    font-size: 16px;
+}
+
+.field input {
+    width: 100%;
+    border: none;
+    outline: none;
     font-size: 14px;
-    transition: 0.3s;
+    color: #292044;
+    background: transparent;
 }
 
-.sidebar a i {
-    margin-right: 0;
+.field:focus-within {
+    border-color: #673ab7;
 }
 
-.sidebar a:hover {
+.forgot {
+    text-align: right;
+    margin: 5px 0 22px;
+}
+
+.forgot a,
+.alt a {
+    color: #673ab7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot a {
+    font-size: 12px;
+}
+
+.btn {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.btn-primary {
     background: #673ab7;
     color: white;
 }
 
-/* MAIN CONTENT */
-.main {
-    margin-left: 240px;
-    padding: 35px;
+.btn-primary:hover {
+    background: #512da8;
 }
 
-.main h2 {
-    font-size: 27px;
-    margin-bottom: 25px;
+.alt {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+.error {
+    background: #fff0f0;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.success {
+    background: #eaf8ef;
+    color: #237a42;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 13px;
 }
 
 /* DASHBOARD CARDS */
@@ -501,6 +530,10 @@ th {
 
     .books-table-wrap {
         overflow-x: auto;
+    }
+    @media (max-width: 480px) {
+    .auth {
+        padding: 30px 22px;
     }
     
 }

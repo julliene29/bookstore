@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use App\Models\Wallet;
+use Illuminate\Support\Facades\Hash;    
 
 class AuthController extends Controller
 {
@@ -18,30 +21,49 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
+public function login(Request $request)
+{
+    $credentials = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
 
-        if (auth()->attempt($credentials)) {
-            $request->session()->regenerate();
-            
-            if (auth()->user()->role) {
-                return redirect()->route('admin.dashboard');
-            }
-            
-            Auth::logout();
-            return back()->withErrors([
-                'email'=>'you are not authorised as admin.',
-            ]);
+    if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
 
-        } 
-            return back()->withErrors([
-            'email' => 'Invalid email or password.',
-        ]);
+        if (Auth::user()->role === 'admin') {
+            return redirect('/admin');
+        }
+
+        return redirect('/books');
     }
+
+    return back()->with('error', 'Invalid email or password.');
+}
+    public function register(Request $request)
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:users,email',
+        'password' => 'required|min:6|confirmed',
+    ]);
+
+    $user = User::create([
+        'name' => $request->name,
+        'email' => $request->email,
+        'password' => Hash::make($request->password),
+        'role' => 'user',
+    ]);
+
+    Wallet::create([
+        'user_id' => $user->id,
+        'balance' => 100000,
+    ]);
+
+    Auth::login($user);
+
+    return redirect('/books')->with('success', 'Account created successfully!');
+}
 
        public function logout(Request $request)
     {

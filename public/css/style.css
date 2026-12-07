@@ -537,3 +537,167 @@ body {
     }
     
 }
+}
+/* CUSTOMER BOOKS PAGE */
+
+.customer-page {
+    min-height: 100vh;
+    background: #f7f7fb;
+    font-family: 'Inter', sans-serif;
+}
+
+.customer-header {
+    background: #fff;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.customer-logo {
+    color: #252044;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.customer-header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.customer-header nav a {
+    color: #555;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.customer-header nav a:hover,
+.customer-header nav a.active {
+    color: #6741d9;
+}
+
+.customer-main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.customer-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.customer-heading h1 {
+    color: #252044;
+    font-size: 30px;
+}
+
+.customer-heading p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.cart-link,
+.add-cart-btn {
+    background: #6741d9;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.book-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.book-cover {
+    height: 150px;
+    background: #eee9ff;
+    color: #6741d9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+.book-card h3 {
+    color: #252044;
+    margin-bottom: 8px;
+}
+
+.book-card p {
+    color: #777;
+    margin: 8px 0;
+}
+
+.book-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0;
+}
+
+.book-bottom strong {
+    color: #6741d9;
+    font-size: 18px;
+}
+
+.book-quantity {
+    color: #777;
+    font-size: 13px;
+}
+
+.book-card form {
+    display: flex;
+    gap: 10px;
+}
+
+.book-card input {
+    width: 65px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.add-cart-btn {
+    flex: 1;
+}
+
+@media (max-width: 800px) {
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .customer-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}

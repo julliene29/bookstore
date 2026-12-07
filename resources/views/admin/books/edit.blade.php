@@ -1,36 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Book</title>
-</head>
-<body>
-    <h1>Edit Book</h1>
-    <form action="{{ route('admin.books.update', $book->id) }}" method="POST">
+
+@extends('layouts.admin')
+
+@section('content')
+
+<div class="books-page">
+
+    <div class="page-header">
+        <h2>Edit Book</h2>
+        <a href="{{ route('books.index') }}" class="primary-btn">Back to Books</a>
+    </div>
+
+    @if($errors->any())
+        <div class="alert alert-danger">
+            @foreach($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
+
+    <form action="{{ route('books.update', $book->id) }}" method="POST">
         @csrf
         @method('PUT')
+
         <div>
-            <label for="title">Title:</label>
-            <input type="text" name="title" id="title" value="{{ $book->title }}" required>
+            <label>Title</label>
+            <input type="text" name="title" value="{{ old('title', $book->title) }}" required>
         </div>
+
         <div>
-            <label for="author">Author:</label>
-            <input type="text" name="author" id="author" value="{{ $book->author }}" required>
+            <label>Author</label>
+            <input type="text" name="author" value="{{ old('author', $book->author) }}" required>
         </div>
+
         <div>
-            <label for="description">Description:</label>
-            <textarea name="description" id="description" required>{{ $book->description }}</textarea>
+            <label>Description</label>
+            <textarea name="description" required>{{ old('description', $book->description) }}</textarea>
         </div>
+
         <div>
-            <label for="price">Price:</label>
-            <input type="number" name="price" id="price" step="0.01" value="{{ $book->price }}" required>
+            <label>Price (RWF)</label>
+            <input type="number" name="price" value="{{ old('price', $book->price) }}" min="0" step="0.01" required>
         </div>
+
         <div>
-            <label for="quantity">Quantity:</label>
-            <input type="number" name="quantity" id="quantity" value="{{ $book->quantity }}" required>
+            <label>Quantity</label>
+            <input type="number" name="quantity" value="{{ old('quantity', $book->quantity) }}" min="0" required>
         </div>
+
         <button type="submit">Update Book</button>
+        <a href="{{ route('books.index') }}">Cancel</a>
     </form>
-</body>
-</html>
+
+</div>
+
+@endsection

@@ -77,9 +77,12 @@
 
                                 @csrf
                                 @method('DELETE')
+                            <form action="{{ route('books.destroy', $book->id) }}"
+                                method="POST" class="delete-form">
+                                @csrf
+                                @method('DELETE')
 
-                                <button type="submit"
-                                    class="delete-btn"
+                                <button type="submit" class="delete-btn"
                                     onclick="return confirm('Are you sure you want to delete this book?')">
                                     Delete
                                 </button>

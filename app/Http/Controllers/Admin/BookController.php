@@ -31,7 +31,7 @@ class BookController extends Controller
 
         Book::create($data);
 
-        return redirect()->route('admin.books.index')
+        return redirect()->route('books.index')
             ->with('success', 'Book added successfully!');
     }
 
@@ -52,7 +52,7 @@ class BookController extends Controller
 
         $book->update($data);
 
-        return redirect()->route('admin.books.index')
+        return redirect()->route('books.index')
             ->with('success', 'Book updated successfully!');
     }
 
@@ -60,7 +60,7 @@ class BookController extends Controller
     {
         $book->delete();
 
-        return redirect()->route('admin.books.index')
+        return redirect()->route('books.index')
             ->with('success', 'Book deleted successfully!');
     }
 }

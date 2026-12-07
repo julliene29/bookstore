@@ -18,7 +18,7 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout']);
-Route::resource('/admin/books', AdminBookController::class);
+Route::resource('/admin/books', AdminBookController::class)->names('books');
 Route::get('/cart', [CartController::class, 'index'])
 ->name('cart.index');
 Route::post('/cart', [CartController::class, 'store'])

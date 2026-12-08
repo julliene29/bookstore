@@ -58,11 +58,24 @@
             </div>
         @endif
 
-        <div class="books-grid">
+        <!-- Search Books -->
+        <div class="book-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="bookSearch"
+                placeholder="Search by book title or author..."
+            >
+        </div>
+
+        <div class="books-grid" id="booksGrid">
 
             @forelse($books as $book)
 
-                <div class="book-card">
+                <div class="book-card"
+                     data-title="{{ $book->title }}"
+                     data-author="{{ $book->author }}">
 
                     <div class="book-cover">
                         <i class="fa-solid fa-book-open"></i>
@@ -82,13 +95,12 @@
                         <div class="book-bottom">
                             <div>
                                 <strong>{{ number_format($book->price) }} RWF</strong>
-                                <small>
-                                    {{ $book->quantity }} available
-                                </small>
+                                <small>{{ $book->quantity }} available</small>
                             </div>
                         </div>
 
                         @if($book->quantity > 0)
+
                             <form action="{{ route('cart.store') }}" method="POST">
                                 @csrf
 
@@ -109,6 +121,7 @@
                                     Add to Cart
                                 </button>
                             </form>
+
                         @else
                             <button class="add-cart-btn" disabled>
                                 Out of Stock
@@ -124,8 +137,41 @@
 
         </div>
 
+        <p id="noSearchResults" class="no-books" hidden>
+            No books match your search.
+        </p>
+
     </main>
 </div>
+
+<!-- JavaScript -->
+<script>
+    const searchInput = document.getElementById('bookSearch');
+    const bookCards = document.querySelectorAll('.book-card');
+    const noResults = document.getElementById('noSearchResults');
+
+    searchInput.addEventListener('input', function () {
+
+        const searchValue = this.value.toLowerCase().trim();
+        let visibleBooks = 0;
+
+        bookCards.forEach(function (card) {
+
+            const title = card.dataset.title.toLowerCase();
+            const author = card.dataset.author.toLowerCase();
+
+            if (title.includes(searchValue) || author.includes(searchValue)) {
+                card.style.display = '';
+                visibleBooks++;
+            } else {
+                card.style.display = 'none';
+            }
+
+        });
+
+        noResults.hidden = visibleBooks !== 0;
+    });
+</script>
 
 </body>
 </html>

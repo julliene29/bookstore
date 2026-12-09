@@ -1,7 +1,5 @@
 
-/* =========================
-   GENERAL
-========================= */
+ /* GENERAL*/
 * {
     margin: 0;
     padding: 0;
@@ -40,9 +38,8 @@ input:focus, select:focus, textarea:focus {
     border-color: #673ab7;
 }
 
-/* =========================
-   BUTTONS
-========================= */
+  /* BUTTONS*/
+
 button, .btn {
     background: #673ab7;
     color: white;
@@ -70,9 +67,8 @@ button:hover, .btn:hover {
     background: #512da8;
 }
 
-/* =========================
-   TABLES
-========================= */
+ /*  TABLES*/
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -89,9 +85,7 @@ th {
     background: #f5f3fa;
 }
 
-/* =========================
-   AUTHENTICATION
-========================= */
+/*AUTHENTICATION*/
 .app {
     width: 100%;
     padding: 25px;
@@ -214,9 +208,8 @@ th {
     font-size: 13px;
 }
 
-/* =========================
-   ADMIN LAYOUT
-========================= */
+  /* ADMIN LAYOUT*/
+
 body:has(.sidebar) {
     display: block;
     background: #f7f7fb;
@@ -294,10 +287,8 @@ body:has(.sidebar) {
     font-size: 19px;
 }
 
-/* =========================
-   DASHBOARD CARDS
-   All cards have equal size
-========================= */
+ /*  DASHBOARD CARDS*/
+
 .dashboard-cards {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -337,9 +328,9 @@ body:has(.sidebar) {
     font-size: 14px;
 }
 
-/* =========================
-   ADMIN TABLES
-========================= */
+
+  /* ADMIN TABLES*/
+
 .main table {
     width: 100%;
     border-collapse: collapse;
@@ -362,9 +353,8 @@ body:has(.sidebar) {
     background: #f8f6fc;
 }
 
-/* =========================
-   BOOKS MANAGEMENT
-========================= */
+ /*  BOOKS MANAGEMENT*/
+
 .books-page {
     background: #fff;
     padding: 25px;
@@ -456,9 +446,9 @@ body:has(.sidebar) {
     background: #b02a37;
 }
 
-/* =========================
-   ADMIN FORMS
-========================= */
+
+   /*ADMIN FORMS*/
+
 .main form:not(.delete-form) {
     max-width: 650px;
     margin-top: 20px;
@@ -501,9 +491,9 @@ body:has(.sidebar) {
     color: #673ab7;
 }
 
-/* =========================
-   ALERT MESSAGES
-========================= */
+
+  /* ALERT MESSAGES*/
+
 .alert {
     padding: 14px 18px;
     margin: 15px 0;
@@ -527,9 +517,9 @@ body:has(.sidebar) {
     margin: 4px 0;
 }
 
-/* =========================
-   CUSTOMER BOOKS PAGE
-========================= */
+
+ /*USTOMER BOOKS PAGE*/
+
 .customer-page {
     min-height: 100vh;
     background: #f7f7fb;

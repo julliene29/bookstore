@@ -1,5 +1,6 @@
 <?php
 namespace App\Http\Controllers\Customer;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -7,13 +8,58 @@ use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
+    // Show checkout page
+    public function show()
+    {
+        $userId = auth()->id();
+
+        $cart = DB::table('carts')
+            ->where('user_id', $userId)
+            ->where('status', 'active')
+            ->first();
+
+        if (!$cart) {
+            return redirect('/cart')->with('error', 'Your cart is empty.');
+        }
+
+        $items = DB::table('cart_items')
+            ->join('books', 'cart_items.book_id', '=', 'books.id')
+            ->where('cart_items.cart_id', $cart->id)
+            ->select(
+                'cart_items.id',
+                'cart_items.quantity',
+                'books.title',
+                'books.author',
+                'books.price'
+            )
+            ->get();
+
+        if ($items->isEmpty()) {
+            return redirect('/cart')->with('error', 'Your cart is empty.');
+        }
+
+        $total = $items->sum(function ($item) {
+            return $item->price * $item->quantity;
+        });
+
+        $wallet = DB::table('wallets')
+            ->where('user_id', $userId)
+            ->first();
+
+        return view('customer.checkout.index', compact(
+            'items',
+            'total',
+            'wallet'
+        ));
+    }
+
+    // Complete checkout
     public function checkout(Request $request)
     {
         $userId = auth()->id();
 
         $result = DB::transaction(function () use ($userId) {
 
-            // Get active cart
             $cart = DB::table('carts')
                 ->where('user_id', $userId)
                 ->where('status', 'active')
@@ -23,7 +69,6 @@ class CheckoutController extends Controller
                 return ['error' => 'Your cart is empty.'];
             }
 
-            // Get cart items
             $items = DB::table('cart_items')
                 ->where('cart_id', $cart->id)
                 ->get();
@@ -35,7 +80,6 @@ class CheckoutController extends Controller
             $total = 0;
             $books = [];
 
-            // Check book stock and calculate total
             foreach ($items as $item) {
                 $book = DB::table('books')
                     ->where('id', $item->book_id)
@@ -56,7 +100,6 @@ class CheckoutController extends Controller
                 ];
             }
 
-            // Check wallet balance
             $wallet = DB::table('wallets')
                 ->where('user_id', $userId)
                 ->lockForUpdate()
@@ -70,7 +113,6 @@ class CheckoutController extends Controller
                 return ['error' => 'Insufficient wallet balance. Please deposit money.'];
             }
 
-            // Create order
             $orderNumber = 'ORD-' . strtoupper(Str::random(10));
 
             $orderId = DB::table('orders')->insertGetId([
@@ -82,7 +124,6 @@ class CheckoutController extends Controller
                 'updated_at' => now()
             ]);
 
-            // Save order items and update book stock
             foreach ($books as $item) {
                 $book = $item['book'];
                 $quantity = $item['quantity'];
@@ -101,7 +142,6 @@ class CheckoutController extends Controller
                     ->where('id', $book->id)
                     ->decrement('quantity', $quantity);
 
-                // Add purchased book to user's library
                 $userBook = DB::table('user_books')
                     ->where('user_id', $userId)
                     ->where('book_id', $book->id)
@@ -127,12 +167,10 @@ class CheckoutController extends Controller
                 }
             }
 
-            // Deduct money from wallet
             DB::table('wallets')
                 ->where('id', $wallet->id)
                 ->decrement('balance', $total);
 
-            // Record wallet transaction
             DB::table('wallet_transactions')->insert([
                 'wallet_id' => $wallet->id,
                 'type' => 'debit',
@@ -142,7 +180,6 @@ class CheckoutController extends Controller
                 'updated_at' => now()
             ]);
 
-            // Delete cart items and cart
             DB::table('cart_items')
                 ->where('cart_id', $cart->id)
                 ->delete();

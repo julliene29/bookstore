@@ -17,28 +17,54 @@
 <body>
 
     <header class="customer-header">
+
         <a href="{{ url('/books') }}" class="customer-logo">
             <i class="fa-solid fa-book-open"></i>
             BookStore
         </a>
 
         <nav>
-            <a href="{{ url('/books') }}">Books</a>
-            <a href="{{ url('/cart') }}">Cart</a>
-            <a href="{{ url('/my-orders') }}">My Orders</a>
-            <a href="{{ url('/wallet') }}">Wallet</a>
+            <a href="{{ url('/books') }}">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+
+            <a href="{{ url('/books') }}">
+                Books
+            </a>
+
+            <a href="{{ url('/cart') }}">
+                <i class="fa-solid fa-cart-shopping"></i> Cart
+            </a>
+
+            <a href="{{ url('/my-orders') }}">
+                My Orders
+            </a>
+
+            <a href="{{ route('my-books.index') }}">
+                <i class="fa-solid fa-book"></i> My Books
+            </a>
+
+            <a href="{{ url('/wallet') }}">
+                <i class="fa-solid fa-wallet"></i> Wallet
+            </a>
         </nav>
 
-        <div>
+        <div class="customer-user">
             @auth
-                <span>{{ Auth::user()->name }}</span>
+                <span>
+                    <i class="fa-solid fa-user"></i>
+                    {{ Auth::user()->name }}
+                </span>
 
                 <form action="{{ url('/logout') }}" method="POST" style="display:inline;">
                     @csrf
-                    <button type="submit" class="btn">Logout</button>
+                    <button type="submit" class="btn">
+                        Logout
+                    </button>
                 </form>
             @endauth
         </div>
+
     </header>
 
     @yield('content')

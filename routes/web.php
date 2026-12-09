@@ -13,7 +13,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\SettingsController;
-
+use App\Http\Controllers\Customer\MyBooksController;
+use App\Http\Controllers\Customer\bookController;
 // Authentication
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
@@ -32,11 +33,28 @@ Route::middleware('auth')->group(function () {
     // Customer
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
     Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
+    Route::post('/cart/{id}/update', [CartController::class, 'update'])
+    ->name('cart.update');
+
+    Route::delete('/cart/{id}', [CartController::class, 'destroy'])
+    ->name('cart.destroy');
 
     Route::post('/checkout', [CheckoutController::class, 'checkout']);
 
     Route::get('/wallet', [WalletController::class, 'index']);
     Route::post('/wallet/deposit', [WalletController::class, 'deposit']);
+    Route::get('/my-books', [MyBooksController::class, 'index'])
+    ->name('my-books.index');
+    Route::get('/books', [BookController::class, 'index'])
+    ->name('books.index');
+    Route::get('/checkout', [CheckoutController::class, 'show'])
+    ->name('checkout.show');
+
+    Route::post('/checkout', [CheckoutController::class, 'checkout'])
+    ->name('checkout');
+    Route::get('/wallet', [WalletController::class, 'index'])
+    ->name('wallet.index');
+    
 
     Route::get('/my-orders', [OrderController::class, 'index']);
 

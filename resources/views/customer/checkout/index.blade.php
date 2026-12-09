@@ -3,152 +3,6 @@
 
 @section('content')
 
-<style>
-.checkout-page {
-    max-width: 1100px;
-    margin: 45px auto;
-    padding: 0 20px;
-    color: #25213b;
-    font-family: 'Poppins', sans-serif;
-}
-
-.checkout-heading h1 {
-    font-size: 28px;
-    margin-bottom: 6px;
-}
-
-.checkout-heading p {
-    color: #77738a;
-    margin-bottom: 30px;
-}
-
-.checkout-layout {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 25px;
-    align-items: start;
-}
-
-.checkout-card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(30, 20, 70, 0.06);
-}
-
-.checkout-card h2 {
-    font-size: 19px;
-    margin-bottom: 20px;
-}
-
-.checkout-item {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 17px 0;
-    border-bottom: 1px solid #eeeaf5;
-}
-
-.checkout-item:last-child {
-    border-bottom: none;
-}
-
-.item-title {
-    font-weight: 600;
-    margin-bottom: 5px;
-}
-
-.item-details {
-    color: #858195;
-    font-size: 13px;
-}
-
-.item-price {
-    color: #673ab7;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.summary-row {
-    display: flex;
-    justify-content: space-between;
-    margin: 17px 0;
-    color: #77738a;
-}
-
-.summary-row strong {
-    color: #28233d;
-}
-
-.summary-total {
-    border-top: 1px solid #eeeaf5;
-    padding-top: 18px;
-    font-size: 18px;
-    font-weight: 700;
-}
-
-.wallet-box {
-    background: #f5f1ff;
-    border-radius: 10px;
-    padding: 17px;
-    margin: 20px 0;
-}
-
-.wallet-box p {
-    color: #77738a;
-    font-size: 13px;
-    margin-bottom: 5px;
-}
-
-.wallet-box h3 {
-    color: #673ab7;
-    font-size: 22px;
-}
-
-.checkout-button {
-    display: block;
-    width: 100%;
-    border: none;
-    border-radius: 8px;
-    background: #673ab7;
-    color: white;
-    padding: 14px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 20px;
-}
-
-.checkout-button:hover {
-    background: #512da8;
-}
-
-.checkout-button:disabled {
-    background: #aaa;
-    cursor: not-allowed;
-}
-
-.back-link {
-    display: inline-block;
-    margin-top: 18px;
-    color: #673ab7;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.balance-warning {
-    color: #d93025;
-    font-size: 13px;
-    margin-top: 12px;
-}
-
-@media(max-width: 750px) {
-    .checkout-layout {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
-
 <main class="checkout-page">
 
     <div class="checkout-heading">
@@ -157,14 +11,13 @@
     </div>
 
     @if(session('error'))
-        <div style="background:#ffecec;color:#c62828;padding:12px;border-radius:8px;margin-bottom:20px;">
+        <div class="checkout-error">
             {{ session('error') }}
         </div>
     @endif
 
     <div class="checkout-layout">
 
-        <!-- Order Items -->
         <section class="checkout-card">
             <h2>Order Summary</h2>
 
@@ -190,7 +43,6 @@
             </div>
         </section>
 
-        <!-- Payment -->
         <section class="checkout-card">
             <h2>Payment Details</h2>
 
@@ -219,7 +71,7 @@
                     Insufficient wallet balance. Please deposit money before checkout.
                 </p>
 
-                <a href="{{ route('wallet.index') }}" class="checkout-button" style="text-align:center;text-decoration:none;">
+                <a href="{{ route('wallet.index') }}" class="checkout-button checkout-link">
                     Add Money to Wallet
                 </a>
 

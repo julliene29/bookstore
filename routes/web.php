@@ -15,6 +15,10 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Customer\MyBooksController;
 use App\Http\Controllers\Customer\bookController;
+use App\Models\Book;
+
+
+
 // Authentication
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
@@ -72,6 +76,15 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/admin/settings', [SettingsController::class, 'index'])
             ->name('admin.settings.index');
+// home page route
+Route::get('/', function () {
+    $books = Book::where('quantity', '>', 0)
+        ->latest()
+        ->take(4)
+        ->get();
+
+    return view('welcome', compact('books'));
+})->name('home');
     });
 });
 

@@ -35,7 +35,7 @@ Route::get('/', function () {
 
 
 // =====================================
-// AUTHENTICATION
+// AUTHENTICATION - PUBLIC
 // =====================================
 
 Route::get('/register', [AuthController::class, 'showRegister'])
@@ -51,21 +51,19 @@ Route::post('/login', [AuthController::class, 'login'])
 
 
 // =====================================
-// PUBLIC BOOKS
-// =====================================
-
-Route::get('/books', [CustomerBookController::class, 'index'])
-    ->name('books.index');
-
-
-// =====================================
-// LOGGED-IN USERS
+// LOGGED-IN USERS ONLY
 // =====================================
 
 Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
+
+    // Customer Books
+    Route::get('/books', [CustomerBookController::class, 'index'])
+        ->name('books.index');
+
 
     // Customer Cart
     Route::get('/cart', [CartController::class, 'index'])
@@ -106,7 +104,7 @@ Route::middleware('auth')->group(function () {
 
 
     // =====================================
-    // ADMIN
+    // ADMIN ONLY
     // =====================================
 
     Route::middleware('admin')->group(function () {

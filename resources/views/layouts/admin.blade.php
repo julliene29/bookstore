@@ -43,9 +43,23 @@
         </nav>
     </div>
 
-    <div class="admin-main">
-        @yield('content')
+<div class="admin-main">
+
+    <div class="admin-header">
+        <h2></h2>
+
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="btn btn-danger">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+        </form>
     </div>
+
+    @yield('content')
+</div>
+
 
 </div>
 

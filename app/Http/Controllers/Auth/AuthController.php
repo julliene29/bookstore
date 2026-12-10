@@ -21,6 +21,7 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
+
 public function login(Request $request)
 {
     $credentials = $request->validate([
@@ -32,14 +33,15 @@ public function login(Request $request)
         $request->session()->regenerate();
 
         if (Auth::user()->role === 'admin') {
-            return redirect('/admin');
+            return redirect()->route('admin.dashboard');
         }
 
-        return redirect('/books');
+        return redirect()->route('customer.dashboard');
     }
 
     return back()->with('error', 'Invalid email or password.');
 }
+
     public function register(Request $request)
 {
     $request->validate([
@@ -62,7 +64,8 @@ public function login(Request $request)
 
     Auth::login($user);
 
-    return redirect('/books')->with('success', 'Account created successfully!');
+    return redirect()->route('customer.dashboard')
+    ->with('success', 'Account created successfully!');
 }
 
        public function logout(Request $request)

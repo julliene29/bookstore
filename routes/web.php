@@ -1,6 +1,4 @@
-
 <?php
-
 use Illuminate\Support\Facades\Route;
 use App\Models\Book;
 
@@ -13,6 +11,7 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\SettingsController;
 
 use App\Http\Controllers\Customer\BookController as CustomerBookController;
+use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
 use App\Http\Controllers\Customer\CartController;
 use App\Http\Controllers\Customer\CheckoutController;
 use App\Http\Controllers\Customer\WalletController;
@@ -20,9 +19,9 @@ use App\Http\Controllers\Customer\OrderController;
 use App\Http\Controllers\Customer\MyBooksController;
 
 
-// =====================================
+
 // HOME PAGE - PUBLIC
-// =====================================
+
 
 Route::get('/', function () {
     $books = Book::where('quantity', '>', 0)
@@ -34,9 +33,9 @@ Route::get('/', function () {
 })->name('home');
 
 
-// =====================================
+
 // AUTHENTICATION - PUBLIC
-// =====================================
+
 
 Route::get('/register', [AuthController::class, 'showRegister'])
     ->name('register');
@@ -50,9 +49,8 @@ Route::post('/login', [AuthController::class, 'login'])
     ->name('login.submit');
 
 
-// =====================================
 // LOGGED-IN USERS ONLY
-// =====================================
+
 
 Route::middleware('auth')->group(function () {
 
@@ -63,6 +61,8 @@ Route::middleware('auth')->group(function () {
     // Customer Books
     Route::get('/books', [CustomerBookController::class, 'index'])
         ->name('books.index');
+        Route::get('/dashboard', [CustomerDashboardController::class, 'index'])
+    ->name('customer.dashboard');
 
 
     // Customer Cart
@@ -103,9 +103,9 @@ Route::middleware('auth')->group(function () {
         ->name('my-orders.index');
 
 
-    // =====================================
+  
     // ADMIN ONLY
-    // =====================================
+    
 
     Route::middleware('admin')->group(function () {
 

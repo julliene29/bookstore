@@ -24,13 +24,11 @@
         </a>
 
         <nav>
-            <a href="{{ url('/books') }}">
-                <i class="fa-solid fa-house"></i> Home
-            </a>
+            <a href="{{ route('customer.dashboard') }}">
+            <i class="fa-solid fa-house"></i> Home
+        </a>
 
-            <a href="{{ url('/books') }}">
-                Books
-            </a>
+        
 
             <a href="{{ url('/cart') }}">
                 <i class="fa-solid fa-cart-shopping"></i> Cart

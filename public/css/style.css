@@ -1890,3 +1890,175 @@ table tr:hover td {
     }
 
 }
+
+/* CUSTOMER HOME DASHBOARD */
+
+.customer-home {
+    width: 100%;
+    max-width: 1150px;
+    margin: 15px auto;
+}
+
+.customer-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 38px;
+    margin-bottom: 35px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #292044, #51358b);
+    color: #fff;
+}
+
+.welcome-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #d5c5f5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.customer-welcome h1 {
+    margin-bottom: 10px;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.customer-welcome p {
+    color: #e0d9ed;
+    font-size: 14px;
+}
+
+.welcome-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.13);
+    color: #fff;
+    font-size: 32px;
+}
+
+.customer-home-heading {
+    margin-bottom: 22px;
+}
+
+.customer-home-heading h2 {
+    margin-bottom: 7px;
+    color: #292044;
+    font-size: 21px;
+}
+
+.customer-home-heading p {
+    color: #77738a;
+    font-size: 13px;
+}
+
+.customer-home-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.customer-home-card {
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #eeeaf5;
+    border-radius: 13px;
+    box-shadow: 0 4px 18px rgba(41, 32, 68, 0.04);
+    transition: 0.2s ease;
+}
+
+.customer-home-card:hover {
+    transform: translateY(-4px);
+    border-color: #d7c9f2;
+    box-shadow: 0 8px 22px rgba(41, 32, 68, 0.08);
+}
+
+.customer-card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.purple-icon {
+    background: #f0eafa;
+    color: #673ab7;
+}
+
+.blue-icon {
+    background: #eaf2ff;
+    color: #3478d4;
+}
+
+.green-icon {
+    background: #e8f7ee;
+    color: #2e9d63;
+}
+
+.orange-icon {
+    background: #fff2e5;
+    color: #e58a28;
+}
+
+.customer-home-card h3 {
+    margin-bottom: 9px;
+    color: #292044;
+    font-size: 17px;
+}
+
+.customer-home-card p {
+    min-height: 38px;
+    margin-bottom: 18px;
+    color: #77738a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.customer-home-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #673ab7;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.customer-home-card a:hover {
+    color: #512da8;
+}
+
+@media (max-width: 600px) {
+    .customer-welcome {
+        padding: 25px 20px;
+    }
+
+    .customer-welcome h1 {
+        font-size: 21px;
+    }
+
+    .welcome-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 23px;
+    }
+
+    .customer-home-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .customer-home-card {
+        padding: 20px;
+    }
+}

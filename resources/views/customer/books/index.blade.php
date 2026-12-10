@@ -1,147 +1,105 @@
 
-@extends('layouts.customer')
+@extends('layouts.admin')
 
 @section('content')
 
-<main class="books-main">
+<div class="books-page">
 
-    <div class="books-heading">
-        <div>
-            <h1>Discover Books</h1>
-            <p>Find your next favorite book.</p>
-        </div>
+    <div class="page-header">
+        <h2>Books Management</h2>
 
-        <a href="{{ url('/cart') }}" class="cart-link">
-            <i class="fa-solid fa-cart-shopping"></i>
-            My Cart
+        <a href="{{ route('admin.books.create') }}" class="primary-btn">
+            + Add New Book
         </a>
     </div>
 
+    {{-- SUCCESS MESSAGE --}}
     @if(session('success'))
-        <div class="customer-success">{{ session('success') }}</div>
+        <div class="alert alert-success">
+            <i class="fa-solid fa-circle-check"></i>
+            {{ session('success') }}
+        </div>
     @endif
 
+    {{-- ERROR MESSAGE --}}
     @if(session('error'))
-        <div class="customer-error">{{ session('error') }}</div>
+        <div class="alert alert-danger">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            {{ session('error') }}
+        </div>
     @endif
 
+    {{-- VALIDATION ERRORS --}}
     @if($errors->any())
-        <div class="customer-error">
+        <div class="alert alert-danger">
             @foreach($errors->all() as $error)
                 <p>{{ $error }}</p>
             @endforeach
         </div>
     @endif
 
+    {{-- SEARCH --}}
     <div class="books-search">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input
-            type="text"
-            id="bookSearch"
-            placeholder="Search by book title or author..."
-        >
+        <input type="text" placeholder="Search books...">
     </div>
 
-    <div class="books-grid" id="booksGrid">
+    {{-- BOOKS TABLE --}}
+    <div class="books-table-wrap">
+        <table class="books-table">
 
-        @forelse($books as $book)
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Price (RWF)</th>
+                    <th>Quantity</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-            <div class="book-card"
-                 data-title="{{ strtolower($book->title) }}"
-                 data-author="{{ strtolower($book->author) }}">
+            <tbody>
+                @forelse($books as $book)
+                    <tr>
+                        <td>{{ $book->id }}</td>
+                        <td>{{ $book->title }}</td>
+                        <td>{{ $book->author }}</td>
+                        <td>{{ number_format($book->price) }}</td>
+                        <td>{{ $book->quantity }}</td>
 
-                <div class="book-cover">
-                    <i class="fa-solid fa-book-open"></i>
-                </div>
+                        <td>
+                            <a href="{{ route('admin.books.edit', $book->id) }}"
+                               class="edit-btn">
+                                Edit
+                            </a>
 
-                <div class="book-info">
+                            <form action="{{ route('admin.books.destroy', $book->id) }}"
+                                  method="POST"
+                                  class="delete-form">
 
-                    <h3>{{ $book->title }}</h3>
+                                @csrf
+                                @method('DELETE')
 
-                    <p class="book-author">
-                        By {{ $book->author }}
-                    </p>
+                                <button type="submit"
+                                        class="delete-btn"
+                                        onclick="return confirm('Are you sure you want to delete this book?')">
+                                    Delete
+                                </button>
 
-                    <p class="book-description">
-                        {{ $book->description }}
-                    </p>
+                            </form>
+                        </td>
+                    </tr>
 
-                    <div class="book-bottom">
-                        <strong>{{ number_format($book->price) }} RWF</strong>
-                        <small>{{ $book->quantity }} available</small>
-                    </div>
+                @empty
+                    <tr>
+                        <td colspan="6">No books available.</td>
+                    </tr>
+                @endforelse
+            </tbody>
 
-                    @if($book->quantity > 0)
-
-                        <form action="{{ route('cart.store') }}" method="POST">
-                            @csrf
-
-                            <input type="hidden" name="book_id" value="{{ $book->id }}">
-
-                            <input
-                                type="number"
-                                name="quantity"
-                                value="1"
-                                min="1"
-                                max="{{ $book->quantity }}"
-                                class="book-quantity"
-                                required
-                            >
-
-                            <button type="submit" class="add-cart-btn">
-                                <i class="fa-solid fa-cart-plus"></i>
-                                Add to Cart
-                            </button>
-                        </form>
-
-                    @else
-
-                        <button class="add-cart-btn" disabled>
-                            Out of Stock
-                        </button>
-
-                    @endif
-
-                </div>
-            </div>
-
-        @empty
-
-            <p class="no-books">No books available at the moment.</p>
-
-        @endforelse
-
+        </table>
     </div>
 
-    <p id="noSearchResults" class="no-books" hidden>
-        No books match your search.
-    </p>
-
-</main>
-
-<script>
-    const searchInput = document.getElementById('bookSearch');
-    const bookCards = document.querySelectorAll('.book-card');
-    const noResults = document.getElementById('noSearchResults');
-
-    searchInput.addEventListener('input', function () {
-        const value = this.value.toLowerCase().trim();
-        let visible = 0;
-
-        bookCards.forEach(function (card) {
-            const title = card.dataset.title;
-            const author = card.dataset.author;
-
-            if (title.includes(value) || author.includes(value)) {
-                card.style.display = '';
-                visible++;
-            } else {
-                card.style.display = 'none';
-            }
-        });
-
-        noResults.hidden = visible !== 0;
-    });
-</script>
+</div>
 
 @endsection

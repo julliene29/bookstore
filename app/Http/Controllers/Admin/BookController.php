@@ -7,13 +7,12 @@ use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
-    public function index()
-    {
-        $books = Book::all();
+public function index()
+{
+    $books = Book::all();
 
-        return view('admin.books.index', compact('books'));
-    }
-
+    return view('admin.books.index', compact('books'));
+}
     public function create()
     {
         return view('admin.books.create');
@@ -31,7 +30,7 @@ class BookController extends Controller
 
         Book::create($data);
 
-        return redirect()->route('books.index')
+        return redirect()->route('admin.books.index')
             ->with('success', 'Book added successfully!');
     }
 
@@ -52,15 +51,21 @@ class BookController extends Controller
 
         $book->update($data);
 
-        return redirect()->route('books.index')
+        return redirect()->route('admin.books.index')
             ->with('success', 'Book updated successfully!');
     }
 
     public function destroy(Book $book)
-    {
-        $book->delete();
-
-        return redirect()->route('books.index')
-            ->with('success', 'Book deleted successfully!');
+{
+    
+    if ($book->orderItems()->exists()) {
+        return redirect()->route('admin.books.index')
+            ->with('error', 'This book cannot be deleted because it has already been ordered.');
     }
+
+    $book->delete();
+
+    return redirect()->route('admin.books.index')
+        ->with('success', 'Book deleted successfully!');
+}
 }

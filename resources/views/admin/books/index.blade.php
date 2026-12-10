@@ -3,31 +3,25 @@
 
 @section('content')
 
-<div class="books-page">
+<div class="admin-container">
 
-    <div class="page-header">
-        <h2>Books Management</h2>
+    <div class="page-heading">
+        <div>
+            <h1>Books Management</h1>
+            <p>Manage all books available in your bookstore.</p>
+        </div>
 
-        <a href="{{ route('admin.books.create') }}" class="primary-btn">
-    + Add New Book
-</a>
+        <a href="{{ route('admin.books.create') }}" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Add New Book
+        </a>
     </div>
 
-    {{-- SUCCESS MESSAGE --}}
     @if(session('success'))
         <div class="alert alert-success">
             {{ session('success') }}
         </div>
     @endif
 
-    {{-- ERROR MESSAGE --}}
-    @if(session('error'))
-        <div class="alert alert-danger">
-            {{ session('error') }}
-        </div>
-    @endif
-
-    {{-- VALIDATION ERRORS --}}
     @if($errors->any())
         <div class="alert alert-danger">
             @foreach($errors->all() as $error)
@@ -35,69 +29,68 @@
             @endforeach
         </div>
     @endif
-
-    {{-- SEARCH --}}
-    <div class="books-search">
-        <input type="text" placeholder="Search books...">
+    @if(session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
     </div>
+@endif
 
-    {{-- BOOKS TABLE --}}
-    <div class="books-table-wrap">
-        <table class="books-table">
+    <div class="content-card">
 
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Title</th>
-                    <th>Author</th>
-                    <th>Price (RWF)</th>
-                    <th>Quantity</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+        <h2>All Books ({{ $books->count() }})</h2>
 
-            <tbody>
-                @forelse($books as $book)
+        <div class="table-container">
+            <table>
+                <thead>
                     <tr>
-                        <td>{{ $book->id }}</td>
-                        <td>{{ $book->title }}</td>
-                        <td>{{ $book->author }}</td>
-                        <td>{{ number_format($book->price) }}</td>
-                        <td>{{ $book->quantity }}</td>
-
-                        <td>
-                            <a href="{{ route('admin.books.edit', $book->id) }}" class="edit-btn">
-                            Edit
-                        </a>
-
-                            <form action="{{ route('admin.books.destroy', $book->id) }}"
-                                  method="POST"
-                                  class="delete-form">
-
-                                @csrf
-                                @method('DELETE')
-                            <form action="{{ route('admin.books.destroy', $book->id) }}"
-                                method="POST" class="delete-form">
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit" class="delete-btn"
-                                    onclick="return confirm('Are you sure you want to delete this book?')">
-                                    Delete
-                                </button>
-
-                            </form>
-                        </td>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Price (RWF)</th>
+                        <th>Quantity</th>
+                        <th>Actions</th>
                     </tr>
+                </thead>
 
-                @empty
-                    <tr>
-                        <td colspan="6">No books available.</td>
-                    </tr>
-                @endforelse
-            </tbody>
+                <tbody>
+                    @forelse($books as $book)
+                        <tr>
+                            <td>{{ $book->id }}</td>
+                            <td>{{ $book->title }}</td>
+                            <td>{{ $book->author }}</td>
+                            <td>{{ number_format($book->price) }}</td>
+                            <td>{{ $book->quantity }}</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a href="{{ route('admin.books.edit', $book->id) }}"
+                                       class="btn btn-primary">
+                                        <i class="fa-solid fa-pen"></i> Edit
+                                    </a>
 
-        </table>
+                                    <form action="{{ route('admin.books.destroy', $book->id) }}"
+                                          method="POST">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" class="btn btn-danger"
+                                            onclick="return confirm('Are you sure you want to delete this book?')">
+                                            <i class="fa-solid fa-trash"></i> Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" style="text-align:center;">
+                                No books available.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
     </div>
 
 </div>

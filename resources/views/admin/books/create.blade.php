@@ -7,7 +7,7 @@
 
     <div class="page-header">
         <h2>Add New Book</h2>
-        <a href="{{ route('books.index') }}" class="primary-btn">Back to Books</a>
+        <a href="{{ route('admin.books.index') }}" class="primary-btn">Back to Books</a>
     </div>
 
     @if($errors->any())
@@ -18,7 +18,7 @@
         </div>
     @endif
 
-    <form action="{{ route('books.store') }}" method="POST">
+    <form action="{{ route('admin.books.store') }}" method="POST">
         @csrf
 
         <div>

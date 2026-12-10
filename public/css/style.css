@@ -1,7 +1,5 @@
 
-/* =====================================================
-   1. GENERAL
-===================================================== */
+   /*1. GENERAL*/
 
 * {
     margin: 0;
@@ -46,9 +44,9 @@ img {
 }
 
 
-/* =====================================================
-   2. BUTTONS
-===================================================== */
+
+ /*  2. BUTTONS*/
+
 
 .btn,
 button.btn {
@@ -89,9 +87,9 @@ button.btn:hover {
 }
 
 
-/* =====================================================
-   3. FORMS
-===================================================== */
+
+ /*  3. FORMS*/
+
 
 .form-group {
     margin-bottom: 18px;
@@ -138,9 +136,9 @@ textarea {
 }
 
 
-/* =====================================================
-   4. TABLES
-===================================================== */
+
+ /*  4. TABLES*/
+
 
 .table-container {
     width: 100%;
@@ -188,9 +186,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   5. ALERTS
-===================================================== */
+
+ /*  5. ALERTS*/
+
 
 .alert,
 .success-message,
@@ -222,67 +220,173 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   6. LOGIN AND REGISTER
-===================================================== */
+ /*  6. LOGIN AND REGISTER*/
 
-.auth-page {
+
+.auth-screen {
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 30px 15px;
     background: #f7f7fb;
+    font-family: 'Inter', sans-serif;
 }
 
-.auth-container,
-.auth-card {
+.auth-screen .auth-card {
     width: 100%;
-    max-width: 460px;
-    padding: 38px;
+    max-width: 390px;
+    padding: 35px 30px;
     background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 8px 35px rgba(41, 32, 68, 0.08);
+    border: 1px solid #e6e3ed;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(35, 25, 70, 0.05);
 }
 
-.auth-container h1,
-.auth-card h1 {
-    margin-bottom: 8px;
-    color: #292044;
-    font-size: 27px;
-    text-align: center;
+.auth-screen .auth-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 35px;
+    color: #211b35;
+    font-size: 19px;
+    font-weight: 800;
+    text-decoration: none;
 }
 
-.auth-container p,
-.auth-card p {
-    margin-bottom: 25px;
-    color: #77738a;
-    font-size: 14px;
-    text-align: center;
-}
-
-.auth-container button,
-.auth-card button {
-    width: 100%;
-    margin-top: 10px;
-}
-
-.auth-link {
-    margin-top: 22px;
-    color: #77738a;
-    font-size: 13px;
-    text-align: center;
-}
-
-.auth-link a {
+.auth-screen .auth-brand i {
     color: #673ab7;
-    font-weight: 600;
+    font-size: 27px;
+}
+
+.auth-screen .auth-card h1 {
+    text-align: center;
+    color: #17152b;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 27px;
+}
+
+.auth-screen .auth-field {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #dedbe5;
+    border-radius: 9px;
+    padding: 0 13px;
+    margin-bottom: 13px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.auth-screen .auth-field:focus-within {
+    border-color: #673ab7;
+    box-shadow: 0 0 0 3px rgba(103, 58, 183, 0.08);
+}
+
+.auth-screen .auth-field i {
+    color: #777486;
+    font-size: 15px;
+}
+
+.auth-screen .auth-field input {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: #25213b;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+}
+
+.auth-screen .auth-field input:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.auth-screen .auth-field input::placeholder {
+    color: #777486;
+}
+
+.auth-screen .auth-forgot {
+    text-align: right;
+    margin: 4px 0 28px;
+}
+
+.auth-screen .auth-forgot a {
+    color: #673ab7;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-screen .auth-button {
+    width: 100%;
+    height: 47px;
+    margin-top: 0;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #673ab7, #7950d4);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-screen .auth-button:hover {
+    background: #512da8;
+    transform: translateY(-1px);
+}
+
+.auth-screen .auth-card .auth-switch {
+    text-align: center;
+    color: #777486;
+    font-size: 12px;
+    margin: 23px 0 0;
+}
+
+.auth-screen .auth-switch a {
+    color: #673ab7;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.auth-screen .auth-switch a:hover,
+.auth-screen .auth-forgot a:hover {
+    text-decoration: underline;
+}
+
+.auth-screen .auth-error {
+    padding: 10px 13px;
+    margin-bottom: 17px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #c62828;
+    font-size: 12px;
+}
+
+.auth-screen .auth-error p {
+    margin: 4px 0;
+    color: #c62828;
+    text-align: left;
+}
+
+@media (max-width: 450px) {
+    .auth-screen .auth-card {
+        padding: 30px 22px;
+    }
 }
 
 
-/* =====================================================
-   7. ADMIN LAYOUT AND SIDEBAR
-===================================================== */
+/*   7. ADMIN LAYOUT AND SIDEBAR*/
+
 
 .admin-layout {
     display: flex;
@@ -361,9 +465,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   8. ADMIN DASHBOARD
-===================================================== */
+
+ /*  8. ADMIN DASHBOARD*/
+
 
 .dashboard-heading {
     margin-bottom: 25px;
@@ -437,9 +541,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   9. ADMIN BOOK MANAGEMENT
-===================================================== */
+
+ /*  9. ADMIN BOOK MANAGEMENT*/
+
 
 .page-heading,
 .books-admin-heading {
@@ -520,9 +624,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   10. CUSTOMER LAYOUT
-===================================================== */
+
+   /*10. CUSTOMER LAYOUT*/
+
 
 .customer-page {
     min-height: 100vh;
@@ -615,9 +719,8 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   11. CUSTOMER BOOKS
-===================================================== */
+ /*  11. CUSTOMER BOOKS*/
+
 
 .books-main {
     width: 100%;
@@ -789,10 +892,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   12. CART PAGE
-   Supports both cart-container and cart-page classes
-===================================================== */
+
+ /*  12. CART PAGE*/
+
 
 .cart-page,
 .cart-container {
@@ -1003,9 +1105,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   13. CHECKOUT PAGE
-===================================================== */
+
+ /*  13. CHECKOUT PAGE*/
+
 
 .checkout-page {
     width: 100%;
@@ -1169,9 +1271,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   14. WALLET PAGE
-===================================================== */
+
+ /*  14. WALLET PAGE*/
+
 
 .wallet-page {
     width: 100%;
@@ -1334,9 +1436,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   15. MY BOOKS PAGE
-===================================================== */
+
+  /* 15. MY BOOKS PAGE*/
+
 
 .my-books-page {
     width: 100%;
@@ -1449,9 +1551,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   16. MY ORDERS PAGE
-===================================================== */
+
+ /*  16. MY ORDERS PAGE*/
+
 
 .my-orders-page,
 .orders-page {
@@ -1545,9 +1647,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   17. RESPONSIVE DESIGN - TABLETS
-===================================================== */
+
+ /*  17. RESPONSIVE DESIGN-TABLETE */
+
 
 @media (max-width: 1000px) {
 
@@ -1582,9 +1684,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   18. RESPONSIVE DESIGN - MOBILE
-===================================================== */
+
+  /* 18. RESPONSIVE DESIGN - MOBILE*/
+
 
 @media (max-width: 768px) {
 
@@ -1730,9 +1832,9 @@ table tr:hover td {
 }
 
 
-/* =====================================================
-   19. RESPONSIVE DESIGN - SMALL PHONES
-===================================================== */
+
+  /* 19. RESPONSIVE DESIGN - SMALL PHONES*/
+
 
 @media (max-width: 480px) {
 

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,69 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Log In | BookStore</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body class="auth-screen">
 
-<div class="app">
-    <main class="auth">
-
-        <div class="brand">
+    <div class="auth-card">
+        <a href="{{ route('home') }}" class="auth-brand">
             <i class="fa-solid fa-book-open"></i>
-            BookStore
-        </div>
+            <span>BookStore</span>
+        </a>
 
         <h1>Welcome Back</h1>
-        <p class="subtitle">Log in to continue to your account</p>
 
-        @if($errors->any())
-            <div class="error">
-                {{ $errors->first() }}
+        @if ($errors->any())
+            <div class="auth-error">
+                @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
             </div>
         @endif
 
-        @if(session('success'))
-            <div class="success">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        <form action="{{ url('/login') }}" method="POST">
+        <form action="{{ route('login.submit') }}" method="POST">
             @csrf
 
-            <label class="field">
+            <div class="auth-field">
                 <i class="fa-regular fa-envelope"></i>
-                <input type="email" name="email"
-                    placeholder="Email"
-                    value="{{ old('email') }}" required>
-            </label>
+                <input type="email" name="email" placeholder="Email"
+                       value="{{ old('email') }}" required>
+            </div>
 
-            <label class="field">
+            <div class="auth-field">
                 <i class="fa-solid fa-lock"></i>
-                <input type="password" name="password"
-                    placeholder="Password" required>
-            </label>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
 
-            <div class="forgot">
+            <div class="auth-forgot">
                 <a href="#">Forgot password?</a>
             </div>
 
-            <button class="btn btn-primary" type="submit">
-                Log In
-            </button>
+            <button type="submit" class="auth-button">Log In</button>
         </form>
 
-        <p class="alt">
+        <p class="auth-switch">
             Don't have an account?
-            <a href="{{ url('/register') }}">Sign up</a>
+            <a href="{{ route('register') }}">Sign up</a>
         </p>
-
-    </main>
-</div>
-
-<script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+    </div>
 
 </body>
 </html>

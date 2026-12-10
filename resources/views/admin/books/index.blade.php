@@ -8,9 +8,9 @@
     <div class="page-header">
         <h2>Books Management</h2>
 
-        <a href="{{ route('books.create') }}" class="primary-btn">
-            + Add New Book
-        </a>
+        <a href="{{ route('admin.books.create') }}" class="primary-btn">
+    + Add New Book
+</a>
     </div>
 
     {{-- SUCCESS MESSAGE --}}
@@ -66,18 +66,17 @@
                         <td>{{ $book->quantity }}</td>
 
                         <td>
-                            <a href="{{ route('books.edit', $book->id) }}"
-                               class="edit-btn">
-                                Edit
-                            </a>
+                            <a href="{{ route('admin.books.edit', $book->id) }}" class="edit-btn">
+                            Edit
+                        </a>
 
-                            <form action="{{ route('books.destroy', $book->id) }}"
+                            <form action="{{ route('admin.books.destroy', $book->id) }}"
                                   method="POST"
                                   class="delete-form">
 
                                 @csrf
                                 @method('DELETE')
-                            <form action="{{ route('books.destroy', $book->id) }}"
+                            <form action="{{ route('admin.books.destroy', $book->id) }}"
                                 method="POST" class="delete-form">
                                 @csrf
                                 @method('DELETE')

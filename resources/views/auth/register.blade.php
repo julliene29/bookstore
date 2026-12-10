@@ -1,77 +1,66 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up | BookStore</title>
+    <title>Create Account | BookStore</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body class="auth-screen">
 
-<div class="app">
-    <main class="auth">
-
-        <div class="brand">
+    <div class="auth-card">
+        <a href="{{ route('home') }}" class="auth-brand">
             <i class="fa-solid fa-book-open"></i>
-            BookStore
-        </div>
+            <span>BookStore</span>
+        </a>
 
         <h1>Create Account</h1>
-        <p class="subtitle">Create your account and start reading</p>
 
-        @if($errors->any())
-            <div class="error">
-                @foreach($errors->all() as $error)
+        @if ($errors->any())
+            <div class="auth-error">
+                @foreach ($errors->all() as $error)
                     <p>{{ $error }}</p>
                 @endforeach
             </div>
         @endif
 
-        <form action="{{ url('/register') }}" method="POST">
+        <form action="{{ route('register') }}" method="POST">
             @csrf
 
-            <label class="field">
+            <div class="auth-field">
                 <i class="fa-regular fa-user"></i>
-                <input type="text" name="name"
-                    placeholder="Full Name"
-                    value="{{ old('name') }}" required>
-            </label>
+                <input type="text" name="name" placeholder="Full Name"
+                       value="{{ old('name') }}" required>
+            </div>
 
-            <label class="field">
+            <div class="auth-field">
                 <i class="fa-regular fa-envelope"></i>
-                <input type="email" name="email"
-                    placeholder="Email"
-                    value="{{ old('email') }}" required>
-            </label>
+                <input type="email" name="email" placeholder="Email"
+                       value="{{ old('email') }}" required>
+            </div>
 
-            <label class="field">
+            <div class="auth-field">
                 <i class="fa-solid fa-lock"></i>
-                <input type="password" name="password"
-                    placeholder="Password" required>
-            </label>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
 
-            <label class="field">
+            <div class="auth-field">
                 <i class="fa-solid fa-lock"></i>
                 <input type="password" name="password_confirmation"
-                    placeholder="Confirm Password" required>
-            </label>
+                       placeholder="Confirm Password" required>
+            </div>
 
-            <button class="btn btn-primary" type="submit">
-                Sign Up
-            </button>
+            <button type="submit" class="auth-button">Sign Up</button>
         </form>
 
-        <p class="alt">
+        <p class="auth-switch">
             Already have an account?
-            <a href="{{ url('/login') }}">Log in</a>
+            <a href="{{ route('login') }}">Log in</a>
         </p>
-
-    </main>
-</div>
+    </div>
 
 </body>
 </html>

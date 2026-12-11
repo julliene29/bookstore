@@ -28,6 +28,11 @@
             <i class="fa-solid fa-house"></i> Home
         </a>
 
+            <a href="{{ route('books.index') }}"
+            class="{{ request()->routeIs('books.index') ? 'active' : '' }}">
+                <i class="fa-solid fa-book"></i>
+                Books
+            </a>
         
 
             <a href="{{ url('/cart') }}">

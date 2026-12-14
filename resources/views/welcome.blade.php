@@ -608,8 +608,11 @@
 
             <div class="nav-buttons">
                 @auth
-                    <a href="{{ route('home') }}" class="btn btn-primary">
-                        Browse Books
+                    <a href="{{ route('register') }}" class="btn btn-primary">
+                        SIGNUP
+                    </a>
+                    <a href="{{ route('login') }}" class="btn btn-primary">
+                        LOGIN
                     </a>
                 @else
                     <a href="{{ route('login') }}" class="btn btn-outline">Login</a>
@@ -642,7 +645,7 @@
 
                 <div class="hero-buttons">
                    <a href="{{ route('login') }}" class="btn btn-primary">
-                    LOGIN
+                    Get Started
                 </a>
 
                     <a href="{{ route('register') }}" class="btn btn-outline">

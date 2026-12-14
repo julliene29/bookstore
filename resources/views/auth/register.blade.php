@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +13,7 @@
 <body class="auth-screen">
 
     <div class="auth-card">
+
         <a href="{{ route('home') }}" class="auth-brand">
             <i class="fa-solid fa-book-open"></i>
             <span>BookStore</span>
@@ -19,6 +21,21 @@
 
         <h1>Create Account</h1>
 
+        {{-- Success Message --}}
+        @if (session('success'))
+            <div class="auth-success">
+                <p>{{ session('success') }}</p>
+            </div>
+        @endif
+
+        {{-- Error Messages --}}
+        @if (session('error'))
+            <div class="auth-error">
+                <p>{{ session('error') }}</p>
+            </div>
+        @endif
+
+        {{-- Validation Errors --}}
         @if ($errors->any())
             <div class="auth-error">
                 @foreach ($errors->all() as $error)
@@ -32,19 +49,22 @@
 
             <div class="auth-field">
                 <i class="fa-regular fa-user"></i>
-                <input type="text" name="name" placeholder="Full Name"
+                <input type="text" name="name"
+                       placeholder="Full Name"
                        value="{{ old('name') }}" required>
             </div>
 
             <div class="auth-field">
                 <i class="fa-regular fa-envelope"></i>
-                <input type="email" name="email" placeholder="Email"
+                <input type="email" name="email"
+                       placeholder="Email"
                        value="{{ old('email') }}" required>
             </div>
 
             <div class="auth-field">
                 <i class="fa-solid fa-lock"></i>
-                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" name="password"
+                       placeholder="Password" required>
             </div>
 
             <div class="auth-field">
@@ -60,6 +80,7 @@
             Already have an account?
             <a href="{{ route('login') }}">Log in</a>
         </p>
+
     </div>
 
 </body>

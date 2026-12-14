@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +13,7 @@
 <body class="auth-screen">
 
     <div class="auth-card">
+
         <a href="{{ route('home') }}" class="auth-brand">
             <i class="fa-solid fa-book-open"></i>
             <span>BookStore</span>
@@ -19,6 +21,14 @@
 
         <h1>Welcome Back</h1>
 
+        {{-- Login Error --}}
+        @if (session('error'))
+            <div class="auth-error">
+                <p>{{ session('error') }}</p>
+            </div>
+        @endif
+
+        {{-- Validation Errors --}}
         @if ($errors->any())
             <div class="auth-error">
                 @foreach ($errors->all() as $error)
@@ -32,13 +42,15 @@
 
             <div class="auth-field">
                 <i class="fa-regular fa-envelope"></i>
-                <input type="email" name="email" placeholder="Email"
+                <input type="email" name="email"
+                       placeholder="Email"
                        value="{{ old('email') }}" required>
             </div>
 
             <div class="auth-field">
                 <i class="fa-solid fa-lock"></i>
-                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" name="password"
+                       placeholder="Password" required>
             </div>
 
             <div class="auth-forgot">
@@ -52,6 +64,7 @@
             Don't have an account?
             <a href="{{ route('register') }}">Sign up</a>
         </p>
+
     </div>
 
 </body>

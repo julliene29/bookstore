@@ -19,7 +19,8 @@ class CheckoutController extends Controller
             ->first();
 
         if (!$cart) {
-            return redirect('/cart')->with('error', 'Your cart is empty.');
+            return redirect()->route('cart.index')
+                ->with('error', 'Your cart is empty.');
         }
 
         $items = DB::table('cart_items')
@@ -35,7 +36,8 @@ class CheckoutController extends Controller
             ->get();
 
         if ($items->isEmpty()) {
-            return redirect('/cart')->with('error', 'Your cart is empty.');
+            return redirect()->route('cart.index')
+                ->with('error', 'Your cart is empty.');
         }
 
         $total = $items->sum(function ($item) {
@@ -63,6 +65,7 @@ class CheckoutController extends Controller
             $cart = DB::table('carts')
                 ->where('user_id', $userId)
                 ->where('status', 'active')
+                ->lockForUpdate()
                 ->first();
 
             if (!$cart) {
@@ -80,17 +83,22 @@ class CheckoutController extends Controller
             $total = 0;
             $books = [];
 
+            // Check book availability and calculate total
             foreach ($items as $item) {
+
                 $book = DB::table('books')
                     ->where('id', $item->book_id)
                     ->lockForUpdate()
                     ->first();
 
                 if (!$book || $book->quantity < $item->quantity) {
-                    return ['error' => 'Some books are out of stock or have insufficient quantity.'];
+                    return [
+                        'error' => 'Some books are out of stock or have insufficient quantity.'
+                    ];
                 }
 
                 $subtotal = $book->price * $item->quantity;
+
                 $total += $subtotal;
 
                 $books[] = [
@@ -100,6 +108,7 @@ class CheckoutController extends Controller
                 ];
             }
 
+            // Check wallet balance
             $wallet = DB::table('wallets')
                 ->where('user_id', $userId)
                 ->lockForUpdate()
@@ -110,9 +119,14 @@ class CheckoutController extends Controller
             }
 
             if ($wallet->balance < $total) {
-                return ['error' => 'Insufficient wallet balance. Please deposit money.'];
+                return [
+                    'error' => 'Insufficient wallet balance. Your balance is ' .
+                        number_format($wallet->balance) . ' RWF, but your cart total is ' .
+                        number_format($total) . ' RWF. Please remove a book or deposit money.'
+                ];
             }
 
+            // Create order
             $orderNumber = 'ORD-' . strtoupper(Str::random(10));
 
             $orderId = DB::table('orders')->insertGetId([
@@ -124,7 +138,9 @@ class CheckoutController extends Controller
                 'updated_at' => now()
             ]);
 
+            // Save order items and update books
             foreach ($books as $item) {
+
                 $book = $item['book'];
                 $quantity = $item['quantity'];
 
@@ -142,20 +158,27 @@ class CheckoutController extends Controller
                     ->where('id', $book->id)
                     ->decrement('quantity', $quantity);
 
+                // Add purchased books to customer's library
                 $userBook = DB::table('user_books')
                     ->where('user_id', $userId)
                     ->where('book_id', $book->id)
                     ->first();
 
                 if ($userBook) {
+
                     DB::table('user_books')
                         ->where('id', $userBook->id)
                         ->increment('quantity', $quantity);
 
                     DB::table('user_books')
                         ->where('id', $userBook->id)
-                        ->update(['purchased_at' => now()]);
+                        ->update([
+                            'purchased_at' => now(),
+                            'updated_at' => now()
+                        ]);
+
                 } else {
+
                     DB::table('user_books')->insert([
                         'user_id' => $userId,
                         'book_id' => $book->id,
@@ -167,10 +190,12 @@ class CheckoutController extends Controller
                 }
             }
 
+            // Deduct money from wallet
             DB::table('wallets')
                 ->where('id', $wallet->id)
                 ->decrement('balance', $total);
 
+            // Record wallet transaction
             DB::table('wallet_transactions')->insert([
                 'wallet_id' => $wallet->id,
                 'type' => 'debit',
@@ -180,6 +205,7 @@ class CheckoutController extends Controller
                 'updated_at' => now()
             ]);
 
+            // Clear cart only after successful payment
             DB::table('cart_items')
                 ->where('cart_id', $cart->id)
                 ->delete();
@@ -191,11 +217,17 @@ class CheckoutController extends Controller
             return ['success' => $orderNumber];
         });
 
+        // If checkout fails, preserve cart items
         if (isset($result['error'])) {
-            return redirect('/cart')->with('error', $result['error']);
+            return redirect()->route('cart.index')
+                ->with('error', $result['error']);
         }
 
+        // Successful checkout
         return redirect('/my-orders')
-            ->with('success', 'Your order was completed successfully! Order: ' . $result['success']);
+            ->with(
+                'success',
+                'Your order was completed successfully! Order: ' . $result['success']
+            );
     }
 }

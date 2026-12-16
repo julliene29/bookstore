@@ -34,9 +34,7 @@
 
     @if($items->count() > 0)
 
-        @php
-            $total = 0;
-        @endphp
+        @php $total = 0; @endphp
 
         <div class="cart-card">
 
@@ -52,6 +50,7 @@
                     <div class="cart-book">
                         <h3>{{ $item->book->title }}</h3>
                         <p>By {{ $item->book->author }}</p>
+                        <p>Price: {{ number_format($item->book->price) }} RWF</p>
                     </div>
 
                     <div class="cart-actions">
@@ -60,9 +59,8 @@
                               method="POST">
                             @csrf
 
-                            <input type="hidden"
-                                   name="quantity"
-                                   value="{{ $item->quantity - 1 }}">
+                            <input type="hidden" name="quantity"
+                                   value="{{ max(1, $item->quantity - 1) }}">
 
                             <div class="quantity-control">
                                 <button type="submit"
@@ -84,8 +82,7 @@
                               method="POST"
                               style="display:none;">
                             @csrf
-                            <input type="hidden"
-                                   name="quantity"
+                            <input type="hidden" name="quantity"
                                    value="{{ $item->quantity + 1 }}">
                         </form>
 
@@ -99,8 +96,9 @@
                             @method('DELETE')
 
                             <button type="submit" class="delete-btn"
-                                onclick="return confirm('Remove this book from cart?')">
+                                onclick="return confirm('Are you sure you want to remove this book?')">
                                 <i class="fa-solid fa-trash"></i>
+                                Remove
                             </button>
                         </form>
 
@@ -134,9 +132,7 @@
 
         <div class="cart-card empty-cart">
             <i class="fa-solid fa-cart-shopping"></i>
-
             <h3>Your Cart is Empty</h3>
-
             <p>You haven't added any books to your cart yet.</p>
 
             <a href="{{ route('books.index') }}" class="checkout-btn">
@@ -146,9 +142,9 @@
 
     @endif
 
-            <a href="{{ url('/books') }}" class="continue-shopping">
-            Continue Shopping
-      </a>
+    <a href="{{ route('books.index') }}" class="continue-shopping">
+        Continue Shopping
+    </a>
 
 </div>
 
